@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../static/images/favicon.ico" type="image/x-icon">
+  <title>Dashboard - ARK FITNESS</title>
+  <link rel="stylesheet" href="../static/css/indexxx.css">
+  <link rel="stylesheet" href="../static/css/sub.css">
+  <style>
+    :root {
+      --brand: #ff6b6b;
+      --background: #121212;
+      --surface: #1e1e1e;
+      --text: #ffffff;
+      --muted: #a0a0a0;
+      --border: #333333;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif; /* A nice modern font */
+    }
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .dashboard-header h1 {
+      font-size: 2rem;
+    }
+    #logoutBtn {
+      background: linear-gradient(90deg, #ff6b6b, #f94d6a);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #logoutBtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(255, 75, 75, 0.2);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background-color: var(--surface);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--brand);
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    .stat-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .content-card {
+      background-color: var(--surface);
+      padding: 30px;
+      border-radius: 12px;
+    }
+    /* --- New Tab Styles --- */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 25px;
+    }
+    .tab-link {
+      padding: 10px 20px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s ease;
+    }
+    .tab-link.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+    .tab-content {
+      display: none; /* Hidden by default */
+    }
+    .tab-content.active {
+      display: block; /* Shown when active */
+    }
+    /* Form & List Styles */
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: #2c2c2e;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    form button {
+      width: 100%;
+      background: linear-gradient(90deg, #ff7e5f, #feb47b);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    form button:hover {
+      transform: scale(1.02);
+    }
+    .activity-list {
+      list-style: none;
+      padding: 0;
+    }
+    .activity-list li {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .activity-list li:last-child {
+      border-bottom: none;
+    }
+    .activity-list .date {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topnav">
+    <a href="indexxx.html">Home</a>
+    <a href="#">Get A Coach</a>
+    <a href="#">Athletes</a>
+    <a href="#">Subscription</a>
+    <a href="#">About us</a>
+    <a href="#">Contact</a>
+    <a href="#" class="active">Dashboard</a>
+  </div>
+
+  <div class="dashboard-container">
+    
+    <header class="dashboard-header">
+      <h1>Welcome Back, <span id="userName">Member</span>!</h1>
+      <button id="logoutBtn">Logout</button>
+    </header>
+    
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Workouts (Month)</h3>
+        <p class="value">12</p>
+      </div>
+      <div class="stat-card">
+        <h3>Current Weight</h3>
+        <p class="value">75 <small>kg</small></p>
+      </div>
+      <div class="stat-card">
+        <h3>Calories Burned (Week)</h3>
+        <p class="value">4,500</p>
+      </div>
+      <div class="stat-card">
+        <h3>Next Class</h3>
+        <p class="value">Powerlifting</p>
+      </div>
+    </section>
+
+    <main class="content-card">
+      <div class="tabs">
+        <button class="tab-link active" onclick="openTab(event, 'LogWorkout')">Log Workout</button>
+        <button class="tab-link" onclick="openTab(event, 'Activity')">Recent Activity</button>
+        <button class="tab-link" onclick="openTab(event, 'Goals')">My Goals</button>
+      </div>
+
+      <div id="LogWorkout" class="tab-content active">
+        <h2>Log a New Workout</h2>
+        <form id="workoutForm">
+          <select required>
+            <option value="">Select Workout Type</option>
+            <option value="Strength Training">Strength Training</option>
+            <option value="Cardio">Cardio</option>
+            <option value="CrossFit">CrossFit</option>
+          </select>
+          <input type="number" placeholder="Duration (in minutes)" required>
+          <textarea placeholder="Notes (e.g., Squats: 3 sets of 8 reps at 100kg)" rows="3"></textarea>
+          <button type="submit">Log Workout</button>
+        </form>
+      </div>
+
+      <div id="Activity" class="tab-content">
+        <h2>Your Recent Activity</h2>
+        <ul class="activity-list">
+          <li>
+            <div><strong>Strength Training</strong><br>Focused on legs and back.</div>
+            <div class="date">Yesterday</div>
+          </li>
+          <li>
+            <div><strong>Cardio</strong><br>30 minutes on the treadmill.</div>
+            <div class="date">3 days ago</div>
+          </li>
+          <li>
+            <div><strong>CrossFit Class</strong><br>Completed the WOD.</div>
+            <div class="date">4 days ago</div>
+          </li>
+        </ul>
+      </div>
+
+      <div id="Goals" class="tab-content">
+        <h2>Your Fitness Goals</h2>
+        <ul class="activity-list">
+          <li>Reach a bodyweight of 72kg.</li>
+          <li>Bench press 100kg for 5 reps.</li>
+          <li>Run 5km in under 25 minutes.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // --- Main Dashboard Script ---
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Check if user is logged in
+    const user = localStorage.getItem('user');
+    if (!user) {
+      alert('You must be logged in to view the dashboard.');
+      window.location.href = 'indexxx.html'; // Redirect if not logged in
+    } else {
+      document.getElementById('userName').textContent = user; // Personalize the welcome message
+    }
+    
+    // 2. Logout Button
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('user');
+      alert('You have been successfully logged out.');
+      window.location.href = 'indexxx.html';
+    });
+    
+    // 3. Handle workout form submission
+    document.getElementById('workoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Workout Logged!');
+        e.target.reset();
+    });
+  });
+
+  // --- Tab Switching Functionality ---
+  function openTab(evt, tabName) {
+    // Hide all tab content
+    const tabcontent = document.getElementsByClassName("tab-content");
+    for (let i = 0; i < tabcontent.length; i++) {
+      tabcontent[i].style.display = "none";
+    }
+
+    // Deactivate all tab links
+    const tablinks = document.getElementsByClassName("tab-link");
+    for (let i = 0; i < tablinks.length; i++) {
+      tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+
+    // Show the selected tab and activate its link
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+  }
+</script>
+
+</body>
+</html>
